@@ -1,44 +1,26 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AppLayout } from "./AppLayout";
+import OverviewPage from "./pages/Overview";
+import ForecastingPage from "./pages/Forecasting";
+import CloudSimulatorPage from "./pages/CloudSimulator";
+import FeedersPage from "./pages/Feeders";
+import InterventionPage from "./pages/Intervention";
+import SettingsPage from "./pages/Settings";
 
-interface HealthResponse {
-  status: string
-  service: string
-  version: string
-}
-
-// Module 1 placeholder page: verifies the backend connection.
-// The real dashboard arrives in a later module.
 export default function App() {
-  const [health, setHealth] = useState<HealthResponse | null>(null)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => {
-        if (!r.ok) throw new Error(`HTTP ${r.status}`)
-        return r.json()
-      })
-      .then(setHealth)
-      .catch((e: Error) => setError(e.message))
-  }, [])
-
   return (
-    <div style={{ fontFamily: 'system-ui, sans-serif', padding: '2rem' }}>
-      <h1>🔆 GRIDWISE AI</h1>
-      <p>Cloud-Aware Predictive Distribution Grid Intelligence</p>
-      <p>
-        <em>
-          All data in this project is SIMULATED — not real measurements.
-        </em>
-      </p>
-      {error && <p style={{ color: 'crimson' }}>Backend error: {error}</p>}
-      {health && (
-        <p style={{ color: 'green' }}>
-          Backend OK — {health.service} v{health.version} (status:{' '}
-          {health.status})
-        </p>
-      )}
-      {!health && !error && <p>Checking backend…</p>}
-    </div>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<OverviewPage />} />
+          <Route path="forecasting" element={<ForecastingPage />} />
+          <Route path="cloud-simulator" element={<CloudSimulatorPage />} />
+          <Route path="feeders" element={<FeedersPage />} />
+          <Route path="intervention" element={<InterventionPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  );
 }

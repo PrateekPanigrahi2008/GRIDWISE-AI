@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* GRIDWISE AI design tokens                                          */
+/* Dark navy/charcoal surface, electric-green accent.                 */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* surfaces (darkest -> lightest) */
+  --color-ink-950: #05080e;
+  --color-ink-900: #080d15;
+  --color-ink-850: #0b111b;
+  --color-ink-800: #0f1724;
+  --color-ink-750: #131d2d;
+  --color-ink-700: #182434;
+
+  /* borders */
+  --color-line: #1d2a3c;
+  --color-line-soft: #16202f;
+  --color-line-strong: #2a3a52;
+
+  /* text */
+  --color-text: #e8eff9;
+  --color-muted: #8fa0b8;
+  --color-faint: #5b6b82;
+
+  /* electric green accent */
+  --color-mint-300: #8df8bf;
+  --color-mint-400: #46f096;
+  --color-mint-500: #22d980;
+  --color-mint-600: #14b367;
+  --color-mint-900: #06281a;
+
+  /* semantic */
+  --color-sky-400: #52a9ff;
+  --color-amber-400: #ffb020;
+  --color-rose-400: #ff6272;
+
+  --font-sans: "Inter", "Segoe UI Variable", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+
+  --radius-card: 0.875rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink-950 text-text font-sans antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-mint-400) 30%, transparent);
+    color: var(--color-text);
+  }
+
+  /* thin, quiet scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--color-ink-950);
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint-400);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable composite utilities                                        */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .surface {
+    @apply rounded-[var(--radius-card)] border border-line bg-ink-850;
+  }
+
+  .surface-raised {
+    @apply rounded-[var(--radius-card)] border border-line
+      bg-gradient-to-b from-ink-800 to-ink-850;
+  }
+
+  /* Low-key grid texture used behind the sidebar masthead and hero */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .text-gradient-mint {
+    @apply bg-gradient-to-r from-mint-300 via-mint-400 to-mint-500
+      bg-clip-text text-transparent;
+  }
+
+  /* soft accent glow for the brand mark */
+  .glow-mint {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-mint-400) 35%, transparent),
+      0 8px 30px -8px color-mix(in srgb, var(--color-mint-400) 45%,
+        transparent);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
