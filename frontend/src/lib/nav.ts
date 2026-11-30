@@ -6,6 +6,6 @@ export const LOCATION_LABELS: Record<LocationState, string> = {
   overview: "Executive View",
   forecasting: "ML Forecast",
   cloud: "Scenario Simulation",
-  feeders: "Live Screening",
+  feeders: "Illustrative screening",
   intervention: "Counterfactual",
 };
